@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Amit Kumar Singh — CV</title>
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#071028;
+    --muted:#9aa6b2;
+    --accent1:#7c3aed;
+    --accent2:#06b6d4;
+    --text:#e6eef6;
+    --glass: rgba(255,255,255,0.03);
+    --card-glow: 0 6px 30px rgba(124,58,237,0.12);
+    --maxw:1100px;
+    --radius:14px;
+    --print-bg: white;
+  }
+  [data-theme="light"]{
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --muted: #536475;
+    --accent1:#5b21b6;
+    --accent2:#0891b2;
+    --text:#0b1220;
+    --glass: rgba(11,18,32,0.03);
+    --card-glow: 0 6px 30px rgba(9,9,121,0.06);
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.08), transparent 8%),
+                radial-gradient(900px 400px at 95% 90%, rgba(6,182,212,0.06), transparent 6%),
+                var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:32px;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+  }
+
+  .wrap{
+    width:100%;
+    max-width:var(--maxw);
+    display:grid;
+    grid-template-columns: 320px 1fr;
+    gap:28px;
+  }
+
+  .sidebar{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:var(--card-glow);
+    position:sticky;
+    top:32px;
+    height:fit-content;
+    backdrop-filter: blur(6px);
+  }
+
+  .main{
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+    border-radius:var(--radius);
+    padding:28px;
+    box-shadow:var(--card-glow);
+    min-height:420px;
+    backdrop-filter: blur(6px);
+  }
+
+  .avatar{
+    width:100%;
+    display:flex;
+    gap:14px;
+    align-items:center;
+  }
+  .avatar .photo{
+    width:84px;
+    height:84px;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--accent1),var(--accent2));
+    display:inline-grid;
+    place-items:center;
+    font-weight:700;
+    font-size:30px;
+    color:white;
+    box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+  }
+  .avatar h1{
+    margin:0;
+    font-size:20px;
+    line-height:1.02;
+  }
+  .avatar p{ margin:4px 0 0 0; color:var(--muted); font-size:13px }
+
+  .muted{ color:var(--muted); font-size:13px }
+  .section{ margin-top:20px }
+  .chip{ display:inline-block; padding:6px 10px; border-radius:999px; background:var(--glass); color:var(--muted); font-size:12px; margin:6px 6px 0 0 }
+  .skill-list{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px }
+
+  .contact{ display:grid; gap:10px; margin-top:12px }
+  .contact-item{ display:flex; gap:10px; align-items:center; font-size:14px; color:var(--muted) }
+  .contact-item svg{ opacity:0.9 }
+
+  .download-btn{
+    display:inline-flex;
+    gap:10px;
+    align-items:center;
+    padding:10px 14px;
+    border-radius:10px;
+    background:linear-gradient(90deg,var(--accent1),var(--accent2));
+    color:white;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+    margin-top:16px;
+    box-shadow: 0 6px 18px rgba(2,6,23,0.25);
+  }
+
+  .print-hide{ display:inline-block }
+
+  .summary{
+    display:flex;
+    gap:18px;
+    align-items:flex-start;
+  }
+  .badge{
+    background:linear-gradient(90deg,var(--accent2),var(--accent1));
+    padding:6px 10px;
+    color:white;
+    border-radius:8px;
+    font-weight:700;
+    font-size:12px;
+    align-self:flex-start;
+  }
+
+  h2{
+    margin:0 0 12px 0;
+    font-size:16px;
+  }
+
+  .experience, .projects, .education{ margin-top:8px }
+  .job{
+    padding:12px;
+    border-radius:10px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+    margin-bottom:12px;
+    border:1px solid rgba(255,255,255,0.02);
+  }
+  .job h3{ margin:0; font-size:15px }
+  .job .meta{ font-size:13px; color:var(--muted); margin-top:4px }
+
+  .skills-graph{ display:grid; gap:8px; margin-top:8px }
+  .skill-row{ display:flex; justify-content:space-between; align-items:center; gap:12px }
+  .bar{ height:8px; background:rgba(255,255,255,0.06); border-radius:999px; flex:1; overflow:hidden; }
+  .bar > i{ display:block; height:100%; background:linear-gradient(90deg,var(--accent1),var(--accent2)); border-radius:999px; }
+
+  footer{ margin-top:22px; color:var(--muted); font-size:13px; display:flex; justify-content:space-between; align-items:center }
+
+  /* Responsive */
+  @media (max-width:980px){
+    .wrap{ grid-template-columns: 1fr; padding-bottom:60px }
+    .sidebar{ position:relative; top:auto; }
+    .print-hide{ display:none }
+  }
+
+  /* Print styles */
+  @media print {
+    body{ background:var(--print-bg); color:#000; padding:0 }
+    .wrap{ box-shadow:none; max-width:100%; padding:0; margin:0 }
+    .sidebar{ display:block; border-radius:0; box-shadow:none; padding:12px }
+    .main{ border-radius:0; padding:12px; box-shadow:none }
+    .download-btn, .print-hide{ display:none !important }
+  }
+
+  /* little micro-interactions */
+  .copy-btn{
+    padding:8px 10px; border-radius:8px; background:transparent; border:1px solid rgba(255,255,255,0.04); color:var(--text); cursor:pointer;
+  }
+  .theme-toggle{
+    padding:6px 8px; border-radius:8px; background:transparent; border:1px solid rgba(255,255,255,0.04); color:var(--text); cursor:pointer;
+  }
+  .tag{ font-size:12px; color:var(--muted) }
+</style>
+</head>
+<body data-theme="dark">
+  <div class="wrap" role="document" aria-label="Amit Kumar Singh CV">
+    <aside class="sidebar" aria-label="Profile sidebar">
+      <div class="avatar">
+        <div class="photo" aria-hidden="true">AK</div>
+        <div>
+          <h1>Amit Kumar Singh</h1>
+          <p class="muted">Data Scientist • AI Practitioner • Backend & Cloud enthusiast</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="chip">AWS Certified AI Practitioner</div>
+        <div class="chip">FastAPI • Docker • MariaDB</div>
+        <div class="chip">Generative AI • Prompt Engineering</div>
+      </div>
+
+      <div class="section">
+        <h2>Contact</h2>
+        <div class="contact">
+          <div class="contact-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 8V7a2 2 0 0 0-2-2h-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tag">Location: India</span></div>
+          <div class="contact-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 12.1c0 4.9-3.7 8.7-8.5 8.7A9 9 0 0 1 6 13.5 9 9 0 0 1 14 5c4.8 0 8 3.6 8 7.1z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="emailText" class="tag">amit@example.com</span>
+            <button class="copy-btn" style="margin-left:auto" id="copyEmailBtn" title="Copy email">Copy</button>
+          </div>
+          <div class="contact-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 6.5v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tag">github.com/amitkrs</span></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Expertise</h2>
+        <div class="skill-list">
+          <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">AWS</span><span class="chip">SQL</span><span class="chip">NLP</span><span class="chip">LLMs</span>
+        </div>
+
+        <div class="section">
+          <h2>Skills</h2>
+          <div class="skills-graph" aria-hidden="true">
+            <div class="skill-row"><div class="tag">ML & Modeling</div><div style="width:60%"><div class="bar"><i style="width:88%"></i></div></div></div>
+            <div class="skill-row"><div class="tag">Backend & APIs</div><div style="width:60%"><div class="bar"><i style="width:78%"></i></div></div></div>
+            <div class="skill-row"><div class="tag">Data Engineering</div><div style="width:60%"><div class="bar"><i style="width:72%"></i></div></div></div>
+            <div class="skill-row"><div class="tag">GenAI & Prompting</div><div style="width:60%"><div class="bar"><i style="width:82%"></i></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <button class="download-btn print-hide" id="downloadBtn" title="Download this CV as HTML">
+          ⤓ Download CV
+        </button>
+        <div style="display:flex; gap:8px; margin-top:12px">
+          <button class="theme-toggle print-hide" id="themeToggle" title="Toggle theme">Toggle Theme</button>
+          <button class="theme-toggle print-hide" id="printBtn" title="Print CV">Print</button>
+        </div>
+      </div>
+
+      <footer>
+        <small class="muted">Updated: <span id="updatedAt">2025-09-09</span></small>
+      </footer>
+    </aside>
+
+    <main class="main" aria-label="Main CV content">
+      <div class="summary">
+        <div style="flex:1">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div>
+              <div class="badge">Data Scientist</div>
+              <h2 style="margin-top:12px">About</h2>
+            </div>
+            <div style="text-align:right">
+              <div class="muted">Experience</div>
+              <div style="font-weight:700">4+ years</div>
+            </div>
+          </div>
+
+          <p style="margin-top:12px; color:var(--muted); line-height:1.6">
+            I build robust data & ML systems with production-grade APIs and cloud infrastructure.
+            My work spans backend services (FastAPI, Docker), data engineering (MariaDB, ETL),
+            and modern generative AI solutions including prompt engineering and LLM integration.
+            I enjoy converting research-grade models into reliable products.
+          </p>
+        </div>
+      </div>
+
+      <section class="section experience" aria-label="Experience">
+        <h2>Experience</h2>
+
+        <article class="job">
+          <h3>Senior Data Scientist — eDelivery (Client project)</h3>
+          <div class="meta">Apr 2025 — Present • Contract</div>
+          <p class="muted" style="margin-top:8px">Leading architecture for delivery and analytics: building data pipelines, designing ML features, and integrating LLMs for conversational query interfaces.</p>
+        </article>
+
+        <article class="job">
+          <h3>Fullstack / ML Engineer — Studysnap & Hoppara (Projects)</h3>
+          <div class="meta">2024 — 2025</div>
+          <p class="muted" style="margin-top:8px">Delivered end-to-end systems: realtime and batch pipelines, prompt engineering, and demonstrable microservices using FastAPI and containerized deployments.</p>
+        </article>
+
+        <article class="job">
+          <h3>Backend Engineer — FastAPI Microservice (Personal)</h3>
+          <div class="meta">2024</div>
+          <p class="muted" style="margin-top:8px">Built an API that uploads audio to S3, transcribes asynchronously with AWS Transcribe, and translates with AWS Translate. Implemented RBAC, secure credential handling, and automatic cleanup.</p>
+        </article>
+      </section>
+
+      <section class="section projects" aria-label="Projects">
+        <h2>Selected Projects</h2>
+
+        <div class="job">
+          <h3>Conversational SQL Agent</h3>
+          <div class="meta">FastAPI • MariaDB • LLMs • RBAC</div>
+          <p class="muted" style="margin-top:8px">NLP-driven agent that converts natural language to SQL with role-based column access and safe execution patterns.</p>
+        </div>
+
+        <div class="job">
+          <h3>Customer Conversation Analytics</h3>
+          <div class="meta">AWS • Transcribe • ETL • Dashboards</div>
+          <p class="muted" style="margin-top:8px">Audio analysis pipeline for call centers: turn recordings into structured insights (speaker diarization, sentiment, summaries).</p>
+        </div>
+      </section>
+
+      <section class="section education" aria-label="Education & Certifications">
+        <h2>Education & Certifications</h2>
+        <div class="job">
+          <h3>AWS Certified AI Practitioner</h3>
+          <div class="meta">Issued 2025</div>
+          <p class="muted" style="margin-top:8px">Focused on applied AI services, modeling best-practices, and cloud deployment strategies.</p>
+        </div>
+
+        <div class="job">
+          <h3>Ongoing: Google Data Engineering Professional (Pursuing)</h3>
+          <div class="meta">In progress</div>
+        </div>
+      </section>
+
+      <section class="section contact-section" aria-label="Call to action">
+        <h2>Let's connect</h2>
+        <p class="muted">If you'd like to collaborate, discuss a contract, or see code, reach out — I'm open to product and engineering roles in data & AI.</p>
+        <div style="display:flex; gap:12px; margin-top:12px">
+          <a href="mailto:amit@example.com" style="text-decoration:none">
+            <button class="download-btn print-hide">Email Me</button>
+          </a>
+          <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="download-btn print-hide">Top ↑</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+<script>
+  (function(){
+    // small app to enable interactivity: theme toggle, copy email, download html, print
+    const body = document.body;
+    const themeToggle = document.getElementById('themeToggle');
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const emailText = document.getElementById('emailText');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const printBtn = document.getElementById('printBtn');
+    const updatedAt = document.getElementById('updatedAt');
+
+    // set updated date to today (ISO local)
+    try {
+      const d = new Date();
+      updatedAt.textContent = d.toLocaleDateString();
+    } catch(e){}
+
+    // theme
+    function getTheme(){
+      return localStorage.getItem('cv-theme') || 'dark';
+    }
+    function applyTheme(t){
+      body.setAttribute('data-theme', t);
+      localStorage.setItem('cv-theme', t);
+    }
+    applyTheme(getTheme());
+    themeToggle.addEventListener('click', function(){
+      applyTheme(getTheme() === 'dark' ? 'light' : 'dark');
+    });
+
+    // copy email
+    copyBtn.addEventListener('click', async function(){
+      try{
+        await navigator.clipboard.writeText(emailText.textContent.trim());
+        copyBtn.textContent = 'Copied ✓';
+        setTimeout(()=>copyBtn.textContent='Copy',1300);
+      }catch(e){
+        alert('Copy failed — select and copy manually.');
+      }
+    });
+
+    // download HTML (creates a blob of current document)
+    downloadBtn.addEventListener('click', function(){
+      const doctype = '<!doctype html>\\n';
+      const html = document.documentElement.cloneNode(true);
+      // Remove interactive-only attributes to keep the downloaded file clean
+      html.querySelectorAll('.print-hide').forEach(n=>n.remove());
+      // Inline script: we keep a minimal script that preserves theme toggle
+      // Build the string
+      const htmlStr = doctype + '<html>' + html.innerHTML + '</html>';
+      const blob = new Blob([htmlStr], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Amit-Kumar-Singh-CV.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // print
+    printBtn.addEventListener('click', function(){ window.print(); });
+
+    // keyboard: P to print, T to toggle theme
+    document.addEventListener('keydown', function(e){
+      if(e.key.toLowerCase() === 'p' && (e.ctrlKey || e.metaKey)){
+        e.preventDefault();
+        window.print();
+      }
+      if(e.key.toLowerCase() === 't'){
+        applyTheme(getTheme() === 'dark' ? 'light' : 'dark');
+      }
+    });
+
+  })();
+</script>
+</body>
+</html>
